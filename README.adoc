@@ -18,8 +18,45 @@ DATA :
 
 A.3.1
 a) les test n°2 et 4
-b) test n°2 : toutes les données sont disponible ce qui 
-test n°4 : les 10 000 requêtes uilisant la méthode GET en l'espace d'une minute crée une DDOS ce qui signifi que le résultat retourné
-c) ces test n°3 et n°4 comprote confidenti
+b) test n°2 : toutes les données des utilisateurs sont disponible en format JSON
+test n°4 : les 10 000 requêtes uilisant la méthode GET en l'espace d'une minute crée une DDOS ce qui signifie que le résultat retourné
+c) Le test n°2 ne respecte pas les regles de confidentialité et le test n°4 est une faille pour la disponiblié
 
 A.3.2
+Le mot passe sera en clair au moment du hash du mot de passe à la ligne unStatement.setString(2, hashpassword(mdp));.
+ 
+Elements de correction : 
+Oui la requête est sécurisée :
+prepareStatement() (envoye une donnée dans un modéle de requête
+? (dans le progamme sql permet de prent les)
+setString([id incrémenter],[champ:login])
+setString([id incrémenter],hashpassword([champ:mdp]))
+sachant que hashpassword hash le mot de passe
+
+A.3.3
+Mettre un délais pour limiter le nombre de requêtes vers l’API.
+
+Elements de correction : 
+Délai minimum
+Solution technique -> WAF (Web Application Firewall)
+
+A.1.1
+Puces'In effectue des ventes aperts.
+
+A.2.1
+Perte economique pour l'achat des livres qui ne sont pas envoyer et pas de gaint sur leur ventes.
+
+A.3.5
+L'accès au donnée ne doit être accessible que par l'administrateur seule lui peut manipuler ces données.
+
+A.2.2
+    if(VendeurDAO.getNbBordereauDuMois(idVendeur) > 4){
+		return false;
+	}
+
+A.1.2
+
+B.1.1
+a. droit à l'effacement et droit retification
+
+b.6 mois
