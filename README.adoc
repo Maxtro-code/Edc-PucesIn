@@ -60,3 +60,53 @@ B.1.1
 a. droit à l'effacement et droit retification
 
 b.6 mois
+
+Edc - GSIC
+
+A2.1
+
+CREATE VIEW v_liste_comptes (origine, nom, prenom, compte_login, roles)
+AS
+
+SELECT 'Personnel',nomUser, prenomUser, login, rolesUser
+		FROM Personnel
+	UNION
+SELECT 'Formation', nom, prenom, compte, NULL
+		FROM Fromation
+	UNION
+SELECT 'Logistique', nom_compte, prenom_compte, compte, roles_compte
+		FROM Logistique
+	UNION
+SELECT 'Prevention', nom, prenom, login, roles
+		FROM Prevention
+END;
+
+A.2.2
+
+Compte
+-id
+-nom
+-prenom
+-login
+
+Role
+-id
+-role
+
+Role 0,n -> 1 Application
+Role 0,n -> 0,n Compte
+
+A2.3
+a) CREATE USER 'prep_sso'@'localhost'
+b) GRANT INSERT ON InventaireHabil TO 'prep_sso'@'localhost'
+correction :
+A.2.2
+
+
+A2.3
+-- a) Création du compte
+CREATE USER 'prep_sso'@'localhost' IDENTIFIED BY 'Bui45\E!59ml';
+
+-- b) Droits strictement nécessaires
+GRANT INSERT ON BdInventaire.* TO 'prep_sso'@'localhost';
+GRANT SELECT ON BdInventaire.v_liste_comptes TO 'prep_sso'@'localhost';
